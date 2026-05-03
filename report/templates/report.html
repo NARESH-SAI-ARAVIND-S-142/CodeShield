@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeShield Plagiarism Report</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .status-box { padding: 20px; text-align: center; border-radius: 5px; font-size: 24px; font-weight: bold; margin-bottom: 20px; }
+        .CLEAN { background-color: #d4edda; color: #155724; }
+        .SUSPICIOUS { background-color: #fff3cd; color: #856404; }
+        .LIKELY_CHEAT { background-color: #ffeeba; color: #856404; }
+        .PLAGIARISM { background-color: #f8d7da; color: #721c24; }
+        .metrics { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        .metric-card { flex: 1; background: #e9ecef; margin: 0 10px; padding: 20px; text-align: center; border-radius: 8px; }
+        .metric-card h3 { margin: 0 0 10px 0; font-size: 16px; color: #495057; }
+        .metric-card p { margin: 0; font-size: 20px; font-weight: bold; color: #007bff; }
+        .code-container { display: flex; gap: 20px; }
+        .code-block { flex: 1; background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; font-family: monospace; white-space: pre-wrap; }
+        h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .ast-img { text-align: center; margin-top: 20px; }
+        .ast-img img { max-width: 100%; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CodeShield Plagiarism Report</h1>
+        <div class="status-box {{ status.replace(' ', '_') }}">
+            STATUS: {{ status }} (Score: {{ "%.2f"|format(combined_score) }})
+            <br>
+            <small style="font-size:14px;font-weight:normal;">ML Plagiarism Probability: {{ "%.2f"|format(ml_prob * 100) }}%</small>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>AST Similarity</h3>
+                <p>{{ "%.2f"|format(ast_sim * 100) }}%</p>
+            </div>
+            <div class="metric-card">
+                <h3>CFG Similarity</h3>
+                <p>{{ "%.2f"|format(cfg_sim * 100) }}%</p>
+            </div>
+            <div class="metric-card">
+                <h3>Token Winnowing</h3>
+                <p>{{ "%.2f"|format(winnow_sim * 100) }}%</p>
+            </div>
+        </div>
+
+        <h2>Source Code Comparison</h2>
+        <div class="code-container">
+            <div class="code-block">{{ code1 }}</div>
+            <div class="code-block">{{ code2 }}</div>
+        </div>
+        
+        {% if ast_img %}
+        <h2>AST Visualization (File 1)</h2>
+        <div class="ast-img">
+            <img src="{{ ast_img }}" alt="AST Tree">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
